@@ -21,7 +21,7 @@ export const profile = {
   /** [TODO: URL] e.g. "https://github.com/<username>". Leave null to hide the link. */
   github: null as string | null,
   /** PDF served from /public. Replace the file to update the CV. */
-  cvPath: "/cv-samuel-jason-rain.pdf",
+  cvPath: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/cv-samuel-jason-rain.pdf`,
   /**
    * [TODO] "owner/repo" of this portfolio on GitHub. When set, the footer shows the live
    * GitHub Actions badge for the E2E workflow (F2).
