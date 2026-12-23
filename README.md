@@ -47,6 +47,14 @@ To replace the CV, overwrite `public/cv-samuel-jason-rain.pdf`.
   hidden while empty), and 1–2 personal projects.
 - Testimonials (F12) and the Bug Hunt easter egg (F10) are not built yet ("Could" priority).
 
+## Deploying to GitHub Pages
+
+One-time setup: repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+After that, every push to `main` runs `.github/workflows/deploy.yml` and publishes
+https://jasunrain.github.io/personalme/. The workflow sets `NEXT_PUBLIC_BASE_PATH` and
+`NEXT_PUBLIC_SITE_URL`; update both there if the repo is renamed or gets a custom domain.
+
 ## Deploying to Vercel
 
 1. Push this folder to a new GitHub repository.
@@ -74,7 +82,7 @@ browsers). The HTML report is uploaded as a workflow artifact.
 | F7  | EN / ID toggle (localStorage) | `components/Providers.tsx`       |
 | F8  | Copy email + toast            | `lib/useCopyEmail.ts`            |
 | F9  | Cursor spotlight              | `components/Spotlight.tsx`       |
-| F11 | Dynamic OG image              | `app/opengraph-image.tsx`        |
+| F11 | Dynamic OG image              | `app/og.png/route.tsx`           |
 
 Accessibility: skip link, visible focus ring, focus-trapped dialogs, `prefers-reduced-motion`
 respected (spotlight off, test runner and count-ups render their final state).

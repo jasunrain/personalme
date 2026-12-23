@@ -13,6 +13,7 @@ const jetbrains = JetBrains_Mono({
 
 const title = `${profile.name} — ${profile.headline.en}`;
 const description = profile.tagline.en;
+const ogImage = { url: "/og.png", width: 1200, height: 630, alt: title, type: "image/png" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -36,8 +37,9 @@ export const metadata: Metadata = {
     siteName: profile.name,
     locale: "en_US",
     alternateLocale: ["id_ID"],
+    images: [ogImage],
   },
-  twitter: { card: "summary_large_image", title, description },
+  twitter: { card: "summary_large_image", title, description, images: [ogImage] },
   robots: { index: true, follow: true },
 };
 

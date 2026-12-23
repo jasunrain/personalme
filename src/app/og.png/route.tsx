@@ -2,13 +2,12 @@ import { ImageResponse } from "next/og";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 
-// F11 — generated at build time (static export).
+// F11 — generated at build time (static export). A route named og.png, rather than the
+// opengraph-image convention, so static hosts serve it as image/png and basePath works.
 export const dynamic = "force-static";
-export const alt = `${profile.name} — ${profile.headline.en}`;
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+const size = { width: 1200, height: 630 };
 
-export default function OpengraphImage() {
+export function GET() {
   return new ImageResponse(
     <div
       style={{
